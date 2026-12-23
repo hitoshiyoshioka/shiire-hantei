@@ -65,6 +65,12 @@
     margin-bottom:16px;
   }
   .concern strong{display:block; margin-bottom:4px;}
+  .price-compare{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;}
+  .price-box{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; text-align:center;}
+  .price-box .p-label{font-size:13px; color:var(--muted); margin-bottom:4px;}
+  .price-box .p-amount{font-size:17px; font-weight:700; margin-bottom:4px; word-break:break-word;}
+  .price-box a{font-size:13px; color:var(--accent);}
+  .source-link{display:block; text-align:center; font-size:14px; color:var(--accent); margin-bottom:16px;}
   .links{display:flex; gap:8px; margin-bottom:16px;}
   .links a{
     flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
@@ -225,6 +231,7 @@
 var DENNOU = [
   {
     id: "ulike-air10max",
+    buyPrice: "41,880円（〜12/27）", amazonPrice: "69,800円（要確認）",
     links: [["仕入れ先を見る", "https://store.shopping.yahoo.co.jp/ulike/air10.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0GKLZ98MJ", "amazon"]],
     name: "Ulike Air 10 Max IPL光美容器",
     judge: "◎S級", judgeClass: "s",
@@ -242,6 +249,7 @@ var DENNOU = [
   },
   {
     id: "mytrex-miray-air",
+    buyPrice: "28,710円", amazonPrice: "49,500円は仮定（未確認）",
     links: [["仕入れ先を見る", "https://www.rakuten.co.jp/leapgrow/", ""], ["Amazonで型番検索", "https://www.amazon.co.jp/s?k=MYTREX+MiRAY+AIR+MT-MRA24B", "amazon"]],
     name: "MYTREX MiRAY AIR MT-MRA24B",
     judge: "△", judgeClass: "mid",
@@ -256,6 +264,7 @@ var DENNOU = [
   },
   {
     id: "cellcube-cc-vc01",
+    buyPrice: "実質3,743円（〜12/31）", amazonPrice: "参考8,973円（Amazon未確認）",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=CellCube+CC-VC01-BG", "amazon"]],
     name: "CellCube ハンディクリーナー CC-VC01-BG",
     judge: "△", judgeClass: "mid",
@@ -270,6 +279,7 @@ var DENNOU = [
   },
   {
     id: "joby-handypod2",
+    buyPrice: "実質1,441円", amazonPrice: "参考2,600円／5,000円（食い違い）",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=JOBY+JB01873-BWW", "amazon"]],
     name: "JOBY ハンディーポッド2キット JB01873-BWW",
     judge: "△", judgeClass: "mid",
@@ -284,6 +294,7 @@ var DENNOU = [
   },
   {
     id: "aoc-27g4",
+    buyPrice: "実質9,881円（〜12/31）", amazonPrice: "参考14,980〜15,800円",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0CPF9FL39", "amazon"]],
     name: "AOC ゲーミングモニター 27G4/11",
     judge: "△", judgeClass: "mid",
@@ -298,6 +309,7 @@ var DENNOU = [
   },
   {
     id: "powerarq3",
+    buyPrice: "61,600円（〜12/25 11:59）", amazonPrice: "88,000円表示",
     links: [["仕入れ先を見る", "https://powerarq.com/products/pa50", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=PowerArQ+3+555Wh", "amazon"]],
     name: "PowerArQ 3 ポータブル電源 555Wh",
     judge: "△", judgeClass: "mid",
@@ -312,6 +324,7 @@ var DENNOU = [
   },
   {
     id: "ecoflow-delta3plus",
+    buyPrice: "109,800円", amazonPrice: "現在価格未確認（過去セール98,505円）",
     links: [["仕入れ先を見る", "https://jp.ecoflow.com/pages/deals", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0DB5TKW25", "amazon"]],
     name: "EcoFlow DELTA 3 Plus＋220Wセット",
     judge: "△", judgeClass: "mid",
@@ -379,9 +392,14 @@ function renderDennou() {
       '<div class="profit"><div class="label">' + esc(c.profitLabel) + '</div>' +
       '<div class="amount">' + esc(c.profit) + "</div>" +
       '<div class="meta">' + esc(c.profitMeta) + "</div></div>" +
+      '<div class="price-compare">' +
+      '<div class="price-box"><div class="p-label">仕入れ価格</div><div class="p-amount">' + esc(c.buyPrice) + '</div>' +
+      '<a href="' + esc(c.links[0][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a></div>' +
+      '<div class="price-box"><div class="p-label">Amazon価格</div><div class="p-amount">' + esc(c.amazonPrice) + '</div>' +
+      '<a href="' + esc(c.links[1][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a></div>' +
+      "</div>" +
       "<dl>" + rows + "</dl>" +
       '<div class="concern"><strong>懸念・未確認事項</strong>' + esc(c.concern) + "</div>" +
-      linksHtml(c.links) +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
   }).join("");
@@ -396,7 +414,7 @@ function renderLottery() {
       '<div class="profit"><div class="label">当選時の利益見込み</div>' +
       '<div class="amount">' + esc(c.profit) + "</div></div>" +
       "<dl><dt>応募締切</dt><dd>" + esc(c.deadline) + "</dd></dl>" +
-      linksHtml(c.links) +
+      '<a class="source-link" href="' + esc(c.links[0][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a>' +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
   }).join("");
