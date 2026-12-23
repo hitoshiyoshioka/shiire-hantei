@@ -340,11 +340,11 @@ var DENNOU = [
 ];
 
 var LOTTERY = [
-  { id: "lot-151", links: [["相場・抽選情報を見る", "https://toregyara.com/box/SV2A", ""]], name: "ポケモンカード151 BOX", judge: "◎", judgeClass: "", profit: "+33,319円", deadline: "12/27 23:59" },
-  { id: "lot-30th", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M6A", ""]], name: "30th CELEBRATION BOX", judge: "○", judgeClass: "", profit: "+8,204円", deadline: "12/27 23:59" },
-  { id: "lot-vstar", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S12A", ""]], name: "VSTARユニバース BOX", judge: "◎", judgeClass: "", profit: "+17,870円", deadline: "12/31 23:59" },
-  { id: "lot-eevee", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S6A", ""]], name: "イーブイヒーローズ BOX", judge: "◎", judgeClass: "", profit: "+105,000円", deadline: "2027/1/4 23:59" },
-  { id: "lot-inferno", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M2", ""]], name: "インフェルノX BOX", judge: "○", judgeClass: "", profit: "+6,577円", deadline: "2027/1/4 23:45" }
+  { id: "lot-151", buyPrice: "5,800円", marketPrice: "44,299円（12/22成約）", links: [["相場・抽選情報を見る", "https://toregyara.com/box/SV2A", ""]], name: "ポケモンカード151 BOX", judge: "◎", judgeClass: "", profit: "+33,319円", deadline: "12/27 23:59" },
+  { id: "lot-30th", buyPrice: "7,200円", marketPrice: "17,949円（12/22成約）", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M6A", ""]], name: "30th CELEBRATION BOX", judge: "○", judgeClass: "", profit: "+8,204円", deadline: "12/27 23:59" },
+  { id: "lot-vstar", buyPrice: "5,500円", marketPrice: "26,800円（12/22成約）", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S12A", ""]], name: "VSTARユニバース BOX", judge: "◎", judgeClass: "", profit: "+17,870円", deadline: "12/31 23:59" },
+  { id: "lot-eevee", buyPrice: "4,950円", marketPrice: "123,000円（12/21成約）", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S6A", ""]], name: "イーブイヒーローズ BOX", judge: "◎", judgeClass: "", profit: "+105,000円", deadline: "2027/1/4 23:59" },
+  { id: "lot-inferno", buyPrice: "5,400円", marketPrice: "14,141円（12/22成約）", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M2", ""]], name: "インフェルノX BOX", judge: "○", judgeClass: "", profit: "+6,577円", deadline: "2027/1/4 23:45" }
 ];
 
 var STATUSES = ["未判断", "仕入れた", "見送り", "販売中", "売れた"];
@@ -413,8 +413,13 @@ function renderLottery() {
       '<span class="badge ' + esc(c.judgeClass) + '">' + esc(c.judge) + "</span></div>" +
       '<div class="profit"><div class="label">当選時の利益見込み</div>' +
       '<div class="amount">' + esc(c.profit) + "</div></div>" +
+      '<div class="price-compare">' +
+      '<div class="price-box"><div class="p-label">購入額</div><div class="p-amount">' + esc(c.buyPrice) + '</div>' +
+      '<a href="' + esc(c.links[0][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a></div>' +
+      '<div class="price-box"><div class="p-label">想定売値（相場）</div><div class="p-amount">' + esc(c.marketPrice) + '</div>' +
+      '<a href="' + esc(c.links[0][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a></div>' +
+      "</div>" +
       "<dl><dt>応募締切</dt><dd>" + esc(c.deadline) + "</dd></dl>" +
-      '<a class="source-link" href="' + esc(c.links[0][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a>' +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
   }).join("");
