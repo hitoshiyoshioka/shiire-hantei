@@ -65,6 +65,13 @@
     margin-bottom:16px;
   }
   .concern strong{display:block; margin-bottom:4px;}
+  .links{display:flex; gap:8px; margin-bottom:16px;}
+  .links a{
+    flex:1; display:flex; align-items:center; justify-content:center; text-align:center;
+    min-height:48px; padding:8px 12px; border-radius:12px; font-size:14px; font-weight:600;
+    text-decoration:none; border:1px solid var(--accent); color:var(--accent); background:var(--surface);
+  }
+  .links a.amazon{background:var(--accent); color:#fff;}
   .status-row{display:flex; align-items:center; gap:16px;}
   .status-row label{font-size:14px; color:var(--muted); flex:none;}
   select, input{
@@ -218,6 +225,7 @@
 var DENNOU = [
   {
     id: "ulike-air10max",
+    links: [["仕入れ先を見る", "https://store.shopping.yahoo.co.jp/ulike/air10.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0GKLZ98MJ", "amazon"]],
     name: "Ulike Air 10 Max IPL光美容器",
     judge: "◎S級", judgeClass: "s",
     profit: "19,205円", profitLabel: "FBA利益見込み",
@@ -234,6 +242,7 @@ var DENNOU = [
   },
   {
     id: "mytrex-miray-air",
+    links: [["仕入れ先を見る", "https://www.rakuten.co.jp/leapgrow/", ""], ["Amazonで型番検索", "https://www.amazon.co.jp/s?k=MYTREX+MiRAY+AIR+MT-MRA24B", "amazon"]],
     name: "MYTREX MiRAY AIR MT-MRA24B",
     judge: "△", judgeClass: "mid",
     profit: "約14,477円", profitLabel: "FBA利益見込み",
@@ -247,6 +256,7 @@ var DENNOU = [
   },
   {
     id: "cellcube-cc-vc01",
+    links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=CellCube+CC-VC01-BG", "amazon"]],
     name: "CellCube ハンディクリーナー CC-VC01-BG",
     judge: "△", judgeClass: "mid",
     profit: "約3,883円", profitLabel: "利益見込み",
@@ -260,6 +270,7 @@ var DENNOU = [
   },
   {
     id: "joby-handypod2",
+    links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=JOBY+JB01873-BWW", "amazon"]],
     name: "JOBY ハンディーポッド2キット JB01873-BWW",
     judge: "△", judgeClass: "mid",
     profit: "約2,459円", profitLabel: "利益見込み（参考5,000円前提）",
@@ -273,6 +284,7 @@ var DENNOU = [
   },
   {
     id: "aoc-27g4",
+    links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0CPF9FL39", "amazon"]],
     name: "AOC ゲーミングモニター 27G4/11",
     judge: "△", judgeClass: "mid",
     profit: "約2,401〜3,139円", profitLabel: "利益見込み",
@@ -286,6 +298,7 @@ var DENNOU = [
   },
   {
     id: "powerarq3",
+    links: [["仕入れ先を見る", "https://powerarq.com/products/pa50", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=PowerArQ+3+555Wh", "amazon"]],
     name: "PowerArQ 3 ポータブル電源 555Wh",
     judge: "△", judgeClass: "mid",
     profit: "約16,360円", profitLabel: "利益見込み",
@@ -299,6 +312,7 @@ var DENNOU = [
   },
   {
     id: "ecoflow-delta3plus",
+    links: [["仕入れ先を見る", "https://jp.ecoflow.com/pages/deals", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0DB5TKW25", "amazon"]],
     name: "EcoFlow DELTA 3 Plus＋220Wセット",
     judge: "△", judgeClass: "mid",
     profit: "計算不可", profitLabel: "利益見込み",
@@ -313,11 +327,11 @@ var DENNOU = [
 ];
 
 var LOTTERY = [
-  { id: "lot-151", name: "ポケモンカード151 BOX", judge: "◎", judgeClass: "", profit: "+33,319円", deadline: "12/27 23:59" },
-  { id: "lot-30th", name: "30th CELEBRATION BOX", judge: "○", judgeClass: "", profit: "+8,204円", deadline: "12/27 23:59" },
-  { id: "lot-vstar", name: "VSTARユニバース BOX", judge: "◎", judgeClass: "", profit: "+17,870円", deadline: "12/31 23:59" },
-  { id: "lot-eevee", name: "イーブイヒーローズ BOX", judge: "◎", judgeClass: "", profit: "+105,000円", deadline: "2027/1/4 23:59" },
-  { id: "lot-inferno", name: "インフェルノX BOX", judge: "○", judgeClass: "", profit: "+6,577円", deadline: "2027/1/4 23:45" }
+  { id: "lot-151", links: [["相場・抽選情報を見る", "https://toregyara.com/box/SV2A", ""]], name: "ポケモンカード151 BOX", judge: "◎", judgeClass: "", profit: "+33,319円", deadline: "12/27 23:59" },
+  { id: "lot-30th", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M6A", ""]], name: "30th CELEBRATION BOX", judge: "○", judgeClass: "", profit: "+8,204円", deadline: "12/27 23:59" },
+  { id: "lot-vstar", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S12A", ""]], name: "VSTARユニバース BOX", judge: "◎", judgeClass: "", profit: "+17,870円", deadline: "12/31 23:59" },
+  { id: "lot-eevee", links: [["相場・抽選情報を見る", "https://toregyara.com/box/S6A", ""]], name: "イーブイヒーローズ BOX", judge: "◎", judgeClass: "", profit: "+105,000円", deadline: "2027/1/4 23:59" },
+  { id: "lot-inferno", links: [["相場・抽選情報を見る", "https://toregyara.com/box/M2", ""]], name: "インフェルノX BOX", judge: "○", judgeClass: "", profit: "+6,577円", deadline: "2027/1/4 23:45" }
 ];
 
 var STATUSES = ["未判断", "仕入れた", "見送り", "販売中", "売れた"];
@@ -338,6 +352,12 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
+}
+function linksHtml(links) {
+  if (!links || !links.length) return "";
+  return '<div class="links">' + links.map(function (l) {
+    return '<a class="' + esc(l[2] || "") + '" href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + "</a>";
+  }).join("") + "</div>";
 }
 function statusSelect(id, current) {
   var opts = STATUSES.map(function (s) {
@@ -361,6 +381,7 @@ function renderDennou() {
       '<div class="meta">' + esc(c.profitMeta) + "</div></div>" +
       "<dl>" + rows + "</dl>" +
       '<div class="concern"><strong>懸念・未確認事項</strong>' + esc(c.concern) + "</div>" +
+      linksHtml(c.links) +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
   }).join("");
@@ -375,6 +396,7 @@ function renderLottery() {
       '<div class="profit"><div class="label">当選時の利益見込み</div>' +
       '<div class="amount">' + esc(c.profit) + "</div></div>" +
       "<dl><dt>応募締切</dt><dd>" + esc(c.deadline) + "</dd></dl>" +
+      linksHtml(c.links) +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
   }).join("");
