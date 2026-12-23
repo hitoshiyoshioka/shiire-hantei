@@ -129,7 +129,9 @@
     th, td{padding:12px 4px; font-size:13px;}
     td .p{font-size:15px;}
   }
-</style>
+.tab.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+    section[hidden]{display:none;}
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -152,13 +154,13 @@
     <div id="dennou-list"></div>
   </section>
 
-  <section id="lottery">
+  <section id="lottery" hidden>
     <h2>抽選候補</h2>
     <p class="section-note">利益は当選して相場で売れた場合の見込みです。当選確率は非公開です。</p>
     <div id="lottery-list"></div>
   </section>
 
-  <section id="calculator">
+  <section id="calculator" hidden>
     <h2>利益計算機</h2>
     <p class="section-note">FBAと自己発送（宛先別）の利益・利益率・ROIを比較します。自己発送送料は岡山発の目安、梱包材費は自己発送に加算します（FBAは納品・保管予備300円に含む前提）。</p>
     <div class="card">
@@ -198,7 +200,7 @@
     </div>
   </section>
 
-  <section id="criteria">
+  <section id="criteria" hidden>
     <h2>判定基準</h2>
     <p class="section-note">仕入れ額に固定上限は置かず、利益で分けます。5万円の商品でも利益3万円が見込めるものは候補にします。</p>
     <div class="criteria">
@@ -570,6 +572,16 @@ document.getElementById("size").addEventListener("change", function () {
 renderDennou();
 renderLottery();
 calculate();
+document.querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      ["dennou","lottery","calculator","criteria"].forEach(function(id){
+        document.getElementById(id).hidden = id !== btn.dataset.target;
+      });
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
 </script>
 </body>
 </html>
