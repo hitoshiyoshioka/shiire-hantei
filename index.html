@@ -131,6 +131,12 @@
   }
 .tab.active{background:var(--accent); color:#fff; border-color:var(--accent);}
     section[hidden]{display:none;}
+  nav .tab{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:inherit; font-weight:700; cursor:pointer;}
+    nav .tab.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+    section[hidden]{display:none;}
+  .genre-filter{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px;}
+    .genre-btn{display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
+    .genre-btn.active{background:var(--accent); color:#fff; border-color:var(--accent);}
   </style>
 </head>
 <body>
@@ -141,17 +147,26 @@
   </header>
 
   <nav>
-    <a href="#dennou">電脳候補</a>
-    <a href="#lottery">抽選候補</a>
-    <a href="#calculator">利益計算機</a>
-    <a href="#criteria">判定基準</a>
+    <button type="button" class="tab active" data-target="dennou-single">電脳・単品</button>
+    <button type="button" class="tab" data-target="dennou-set">電脳・セット</button>
+    <button type="button" class="tab" data-target="lottery">抽選候補</button>
+    <button type="button" class="tab" data-target="calculator">利益計算機</button>
+    <button type="button" class="tab" data-target="criteria">判定基準</button>
   </nav>
 
-  <section id="dennou">
-    <h2>電脳候補</h2>
+  <section id="dennou-single">
+    <h2>電脳候補（単品売り）</h2>
     <p class="section-note">懸念や未確認事項があっても候補として表示し、懸念を明記しています。表示と仕入れ判断は別です。</p>
     <p class="sync-note">ステータスはこの端末内だけに保存され、夫婦間では同期されません。</p>
-    <div id="dennou-list"></div>
+    <div class="genre-filter" data-list="dennou-single-list"></div>
+    <div id="dennou-single-list"></div>
+  </section>
+
+  <section id="dennou-set" hidden>
+    <h2>電脳候補（セット売り）</h2>
+    <p class="section-note">単品の売値・セットの売値・差額と、単品販売との利益比較を表示します。</p>
+    <div class="genre-filter" data-list="dennou-set-list"></div>
+    <div id="dennou-set-list"></div>
   </section>
 
   <section id="lottery" hidden>
@@ -236,7 +251,7 @@
 /* ===== 候補データ（更新時はここを書き換える） ===== */
 var DENNOU = [
   {
-    id: "ulike-air10max",
+    id: "ulike-air10max", genre: "美容・健康",
     buyPrice: "41,880円（〜12/27）", amazonPrice: "69,800円（要確認）",
     links: [["仕入れ先を見る", "https://store.shopping.yahoo.co.jp/ulike/air10.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0GKLZ98MJ", "amazon"]],
     name: "Ulike Air 10 Max IPL光美容器",
@@ -254,7 +269,7 @@ var DENNOU = [
     concern: "【Keepa照合で格下げ】Amazon価格は41,880〜69,800円を頻繁に往復し、損益分岐約48,100円を割るセール（45,370円等）がある。69,800円の合間に売り切る勝負。メーカー保証は転売目的購入が対象外。ブランド出品制限・出品者数は未確認。Amazon本体が売った記録はなし。"
   },
   {
-    id: "mytrex-miray-air",
+    id: "mytrex-miray-air", genre: "美容・健康",
     buyPrice: "28,710円", amazonPrice: "49,500円は仮定（未確認）",
     links: [["仕入れ先を見る", "https://www.rakuten.co.jp/leapgrow/", ""], ["Amazonで型番検索", "https://www.amazon.co.jp/s?k=MYTREX+MiRAY+AIR+MT-MRA24B", "amazon"]],
     name: "MYTREX MiRAY AIR MT-MRA24B",
@@ -269,7 +284,7 @@ var DENNOU = [
     concern: "Amazon現在価格・販売元・出荷元・直近購入の根拠・クーポン残数がすべて未確認。確認できればS級級。"
   },
   {
-    id: "cellcube-cc-vc01",
+    id: "cellcube-cc-vc01", genre: "家電・ガジェット",
     buyPrice: "実質3,743円（〜12/31）", amazonPrice: "参考8,973円（Amazon未確認）",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=CellCube+CC-VC01-BG", "amazon"]],
     name: "CellCube ハンディクリーナー CC-VC01-BG",
@@ -284,7 +299,7 @@ var DENNOU = [
     concern: "Amazon現在価格・直近購入の根拠なし。レビューが少なく低評価中心。"
   },
   {
-    id: "joby-handypod2",
+    id: "joby-handypod2", genre: "家電・ガジェット",
     buyPrice: "実質1,441円", amazonPrice: "参考2,600円／5,000円（食い違い）",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=JOBY+JB01873-BWW", "amazon"]],
     name: "JOBY ハンディーポッド2キット JB01873-BWW",
@@ -299,7 +314,7 @@ var DENNOU = [
     concern: "Amazon現在価格・直近購入の根拠が未確認。参考価格の前提が弱い。"
   },
   {
-    id: "aoc-27g4",
+    id: "aoc-27g4", genre: "家電・ガジェット",
     buyPrice: "実質9,881円（〜12/31）", amazonPrice: "参考14,980〜15,800円",
     links: [["仕入れ先を見る", "https://joshinweb.jp/fuku.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0CPF9FL39", "amazon"]],
     name: "AOC ゲーミングモニター 27G4/11",
@@ -314,7 +329,7 @@ var DENNOU = [
     concern: "Amazon現在価格・販売元が未確認。大型で破損リスクがあり、自己発送は北海道・沖縄・離島の送料で利益が消える可能性。"
   },
   {
-    id: "powerarq3",
+    id: "powerarq3", genre: "家電・ガジェット",
     buyPrice: "61,600円（〜12/25 11:59）", amazonPrice: "88,000円表示",
     links: [["仕入れ先を見る", "https://powerarq.com/products/pa50", ""], ["Amazonで検索", "https://www.amazon.co.jp/s?k=PowerArQ+3+555Wh", "amazon"]],
     name: "PowerArQ 3 ポータブル電源 555Wh",
@@ -329,7 +344,7 @@ var DENNOU = [
     concern: "【Keepa照合で格下げ】Amazonセールで60,900〜61,600円まで下がり、仕入れ61,600円以下で公式が売る。次のセールで赤字確定のため見送り。"
   },
   {
-    id: "ecoflow-delta3plus",
+    id: "ecoflow-delta3plus", genre: "家電・ガジェット",
     buyPrice: "109,800円", amazonPrice: "現在価格未確認（過去セール98,505円）",
     links: [["仕入れ先を見る", "https://jp.ecoflow.com/pages/deals", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0DB5TKW25", "amazon"]],
     name: "EcoFlow DELTA 3 Plus＋220Wセット",
@@ -344,7 +359,7 @@ var DENNOU = [
     concern: "【Keepa照合で格下げ】仕入れ109,800円は公式セール価格そのもの。Amazonでは98,505円のセール実績と年始セール予定があり、利益が見込めないため見送り。"
   },
   {
-    id: "spicare-v3",
+    id: "spicare-v3", genre: "美容・健康",
     buyPrice: "3,850円（50%OFFクーポン）", amazonPrice: "8,800円",
     links: [["仕入れ先を見る", "https://item.rakuten.co.jp/supernice-store/spicare-v3/", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0CXSZS5FW", "amazon"]],
     name: "SPICARE V3ファンデーション 15g",
@@ -359,7 +374,7 @@ var DENNOU = [
     concern: "楽天価格がレフィル価格と一致し本体と同一商品か未確認。サロン専売品で出品制限・真贋書類（楽天明細で通るか）未確認。カート保持者・出品者数・直近購入数は未確認。"
   },
   {
-    id: "matsukiyo-vitc",
+    id: "matsukiyo-vitc", genre: "美容・健康",
     buyPrice: "1,267円（定期便）", amazonPrice: "3,480円（約240日前情報）",
     links: [["仕入れ先を見る", "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4595987049174", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0DH49YSS1", "amazon"]],
     name: "matsukiyo 超高圧ビタミンCミスト化粧水 200ml",
@@ -374,10 +389,10 @@ var DENNOU = [
     concern: "Amazon現行価格・出品者数・直近購入は未確認。別ASINでは2,400円情報があり、その水準では実利益率20%割れ。ブランド出品制限・使用期限未確認。"
   },
   {
-    id: "matsukiyo-mask",
+    id: "matsukiyo-mask", genre: "日用品",
     buyPrice: "1,456円（2箱換算）", amazonPrice: "3,050円（11/10情報）",
     links: [["仕入れ先を見る", "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4580101205536", ""], ["Amazonで見る", "https://www.amazon.co.jp/s?k=matsukiyo+%E8%80%B3%E3%81%8C%E7%97%9B%E3%81%8F%E3%81%AA%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E3%83%9E%E3%82%B9%E3%82%AF+66%E6%9E%9A", "amazon"]],
-    name: "matsukiyo 耳が痛くなりにくいマスク 66枚×2箱", type: "セット売り（2箱）", compare: "単品2回販売 約370円 → セット 411〜795円（送料条件で変動）",
+    name: "matsukiyo 耳が痛くなりにくいマスク 66枚×2箱", type: "セット売り（2箱）", compare: "単品2回販売 約370円 → セット 411〜795円（送料条件で変動）", setPrice: "単品売値 約1,525円（未確認）／セット売値 3,050円／差額 +1,525円",
     judge: "△", judgeClass: "mid",
     profit: "+795円", profitLabel: "自己発送実利益見込み",
     profitMeta: "実利益率26.1% / ROI54.6% / 月50個で39,750円",
@@ -385,7 +400,7 @@ var DENNOU = [
     concern: "Amazon現在価格・出荷元/販売元・出品者数・直近購入は未確認。定期便の数量設定と送料判定の確認が必要。"
   },
   {
-    id: "morozoff-fayage",
+    id: "morozoff-fayage", genre: "食品",
     buyPrice: "1,620円", amazonPrice: "2,800円（12/22記録）",
     links: [["仕入れ先を見る", "https://online.tokyu-dept.co.jp/goods/?ggcd=30B2-MRZF245003", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0DVLPPTN8", "amazon"]],
     name: "モロゾフ ファヤージュ 16個入",
@@ -396,10 +411,10 @@ var DENNOU = [
     concern: "出荷元/販売元・出品者数・直近購入は未確認。2,800円が別条件ASINの可能性。FBAでは基準未達のため自己発送向き。"
   },
   {
-    id: "matsukiyo-cleansing",
+    id: "matsukiyo-cleansing", genre: "美容・健康",
     buyPrice: "3,300円（2個）", amazonPrice: "5,200円（11/29確認）",
     links: [["仕入れ先を見る", "https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4571242817313", ""], ["Amazonで見る", "https://www.amazon.co.jp/dp/B0HFWD3H7M", "amazon"]],
-    name: "matsukiyo ウィズメソッド クレンジングオイル×2個", type: "セット売り（2個）", compare: "単品2回販売 約480円 → セット 780円（+300円）",
+    name: "matsukiyo ウィズメソッド クレンジングオイル×2個", type: "セット売り（2個）", compare: "単品2回販売 約480円 → セット 780円（+300円）", setPrice: "単品売値 約2,600円（未確認）／セット売値 5,200円／差額 +2,600円",
     judge: "△", judgeClass: "mid",
     profit: "+855円", profitLabel: "自己発送実利益見込み",
     profitMeta: "実利益率16.4% / ROI25.9% / 月50個で42,750円",
@@ -407,7 +422,7 @@ var DENNOU = [
     concern: "価格履歴が少なく9,999円から5,200円へ急落。5,200円維持と販売実績の確認が最優先。出品制限・使用期限未確認。"
   },
   {
-    id: "morozoff-arcadia",
+    id: "morozoff-arcadia", genre: "食品",
     buyPrice: "2,160円", amazonPrice: "3,331円（古い記録）",
     links: [["仕入れ先を見る", "https://store.shopping.yahoo.co.jp/morozoff/1279.html", ""], ["Amazonで見る", "https://www.amazon.co.jp/s?k=%E3%83%A2%E3%83%AD%E3%82%BE%E3%83%95+%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%87%E3%82%A3%E3%82%A2+315g", "amazon"]],
     name: "モロゾフ アルカディア 315g",
@@ -460,16 +475,15 @@ function statusSelect(id, current) {
     '<select id="st-' + esc(id) + '" data-status-id="' + esc(id) + '">' + opts + "</select></div>";
 }
 
-function renderDennou() {
-  var map = loadStatuses();
-  document.getElementById("dennou-list").innerHTML = DENNOU.map(function (c) {
+function dennouCard(c, map) {
     var rows = c.rows.filter(function (r) { return r[0] !== "仕入れ価格" && r[0] !== "Amazon価格"; }).map(function (r) {
       return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
     }).join("");
-    return '<article class="card">' +
+    return '<article class="card" data-genre="' + esc(c.genre || "") + '">' +
       '<div class="card-top"><div class="name">' + esc(c.name) + '</div>' +
       '<span class="badge ' + esc(c.judgeClass) + '">' + esc(c.judge) + "</span></div>" +
-      '<span class="type-badge">' + esc(c.type || "単品売り") + "</span>" +
+      '<span class="type-badge">' + esc(c.type || "単品売り") + "</span> " +
+      '<span class="type-badge">' + esc(c.genre || "") + "</span>" +
       '<div class="profit"><div class="label">' + esc(c.profitLabel) + '</div>' +
       '<div class="amount">' + esc(c.profit) + "</div>" +
       '<div class="meta">' + esc(c.profitMeta) + "</div></div>" +
@@ -479,12 +493,33 @@ function renderDennou() {
       '<div class="price-box"><div class="p-label">Amazon価格</div><div class="p-amount">' + esc(c.amazonPrice) + '</div>' +
       '<a href="' + esc(c.links[1][1]) + '" target="_blank" rel="noopener noreferrer">ソースをみる</a></div>' +
       "</div>" +
+      (c.setPrice ? '<div class="compare">' + esc(c.setPrice) + "</div>" : "") +
       (c.compare ? '<div class="compare">単品との比較：<strong>' + esc(c.compare) + "</strong></div>" : "") +
       "<dl>" + rows + "</dl>" +
       '<div class="concern"><strong>懸念・未確認事項</strong>' + esc(c.concern) + "</div>" +
       statusSelect(c.id, map[c.id] || "未判断") +
       "</article>";
-  }).join("");
+}
+function renderDennou() {
+  var map = loadStatuses();
+  var single = DENNOU.filter(function(c){ return !c.type; });
+  var set = DENNOU.filter(function(c){ return !!c.type; });
+  document.getElementById("dennou-single-list").innerHTML = single.map(function(c){ return dennouCard(c, map); }).join("");
+  document.getElementById("dennou-set-list").innerHTML = set.map(function(c){ return dennouCard(c, map); }).join("");
+  document.querySelectorAll(".genre-filter").forEach(function(box){
+    var listId = box.dataset.list;
+    var genres = ["すべて","日用品","家電・ガジェット","食品","美容・健康"];
+    box.innerHTML = genres.map(function(g,i){ return '<button type="button" class="genre-btn' + (i===0?" active":"") + '" data-genre="' + g + '">' + g + "</button>"; }).join("");
+    box.querySelectorAll(".genre-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        box.querySelectorAll(".genre-btn").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+        document.querySelectorAll("#" + listId + " .card").forEach(function(card){
+          card.hidden = btn.dataset.genre !== "すべて" && card.dataset.genre !== btn.dataset.genre;
+        });
+      });
+    });
+  });
 }
 
 function renderLottery() {
@@ -576,7 +611,7 @@ document.querySelectorAll(".tab").forEach(function(btn){
     btn.addEventListener("click",function(){
       document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});
       btn.classList.add("active");
-      ["dennou","lottery","calculator","criteria"].forEach(function(id){
+      ["dennou-single","dennou-set","lottery","calculator","criteria"].forEach(function(id){
         document.getElementById(id).hidden = id !== btn.dataset.target;
       });
       window.scrollTo({top:0,behavior:"smooth"});
